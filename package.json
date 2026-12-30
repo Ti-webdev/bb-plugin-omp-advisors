@@ -1,0 +1,54 @@
+{
+  "name": "bb-plugin-omp-advisors",
+  "version": "0.2.0",
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:Ti-webdev/bb-plugin-omp-advisors",
+  "scripts": {
+    "check": "tsgo --noEmit",
+    "test": "bun test profile.test.ts host.test.ts"
+  },
+  "keywords": [
+    "bb-plugin", "oh-my-pi", "acp", "code-review", "subagents", "model-routing", "watchdog"
+  ],
+  "engines": {
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.329"
+  },
+  "bb": {
+    "name": "OMP Advisors",
+    "description": "Choose who reviews each OMP thread, which tools they can use and when they should speak up. Requires Apple silicon.",
+    "branding": {
+      "icon": "./icon.svg"
+    },
+    "server": "./server.ts",
+    "host": "./host.ts",
+    "app": "./app.tsx"
+  },
+  "bbMarketplace": {
+    "category": "agents-and-providers",
+    "screenshots": ["./screenshots/advisors.png", "./screenshots/prompts.png"]
+  },
+  "dependencies": {
+    "@oh-my-pi/pi-agent-core": "19.8.11",
+    "@oh-my-pi/pi-ai": "19.8.11",
+    "@oh-my-pi/pi-coding-agent": "19.8.11",
+    "@oh-my-pi/pi-natives-darwin-arm64": "19.8.11",
+    "@oven/bun-darwin-aarch64": "1.4.4",
+    "@radix-ui/react-slot": "^1.5.6",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.329",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/bun": "1.4.4",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.0.0",
+    "@typescript/native-preview": "7.0.0-dev.20260707.2",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "hono": "^4.13.28",
+    "tailwind-merge": "^3.7.3"
+  }
+}

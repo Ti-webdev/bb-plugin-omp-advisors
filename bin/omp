@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+root=$(cd "$(dirname "$0")/.." && pwd)
+case "$PATH" in
+  "$root/bin:"*) export PATH="${PATH#*:}" ;;
+  *) echo 'OMP Advisors requires its bin directory first on PATH' >&2; exit 1 ;;
+esac
+if [ "${1:-}" != acp ] || [ -z "${OMP_BB_PROFILE:-}" ]; then exec omp "$@"; fi
+exec "$root/node_modules/@oven/bun-darwin-aarch64/bin/bun" --no-env-file --no-install --preload "$root/runtime.ts" "$root/node_modules/@oh-my-pi/pi-coding-agent/src/cli.ts" "$@"
